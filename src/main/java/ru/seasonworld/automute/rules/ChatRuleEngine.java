@@ -9,10 +9,10 @@ import java.util.regex.Pattern;
 
 public class ChatRuleEngine {
     private static final Pattern URL_PATTERN = Pattern.compile(
-            "(?i)\b((?:https?://|www\.)\S+|[a-z0-9-]+\.(?:ru|com|net|org|gg|me|xyz|fun|su|ua|io|tk|pw)(?:/\S*)?)\b"
+            "(?i)\\b((?:https?://|www\\.)\\S+|[a-z0-9-]+\\.(?:ru|com|net|org|gg|me|xyz|fun|su|ua|io|tk|pw)(?:/\\S*)?)\\b"
     );
     private static final Pattern IP_PATTERN = Pattern.compile(
-            "\b(?:\d{1,3}\.){3}\d{1,3}(?::\d{1,5})?\b"
+            "\\b(?:\\d{1,3}\\.){3}\\d{1,3}(?::\\d{1,5})?\\b"
     );
 
     private final Map<String, Deque<TimestampedMessage>> playerHistory = new ConcurrentHashMap<>();
@@ -248,12 +248,12 @@ public class ChatRuleEngine {
                 default -> c;
             });
         }
-        return sb.toString().replaceAll("\s+", " ").trim();
+        return sb.toString().replaceAll("\\s+", " ").trim();
     }
 
     private static List<String> tokenize(String text) {
-        String cleaned = text.replaceAll("[^а-яёa-z0-9\s]", " ");
-        String[] parts = cleaned.trim().split("\s+");
+        String cleaned = text.replaceAll("[^а-яёa-z0-9\\s]", " ");
+        String[] parts = cleaned.trim().split("\\s+");
         if (parts.length == 1 && parts[0].isEmpty()) return Collections.emptyList();
         return Arrays.asList(parts);
     }
