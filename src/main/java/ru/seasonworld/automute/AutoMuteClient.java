@@ -6,9 +6,9 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,11 +37,13 @@ public class AutoMuteClient implements ClientModInitializer {
         CHAT_HANDLER = new ChatMessageHandler();
         WARNING_MANAGER = new WarningManager();
 
+        KeyBinding.Category mainCategory = KeyBinding.Category.create(Identifier.of(MOD_ID, "main"));
+
         OPEN_GUI_KEY = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.automuteseasonbox.open_gui",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_K,
-                "category.automuteseasonbox.main"
+                mainCategory
         ));
 
         HudRenderCallback.EVENT.register(HudNotificationRenderer::render);
